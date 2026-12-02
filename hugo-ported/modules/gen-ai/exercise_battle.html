@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    
+    
+    (() => {
+      let t = "auto";
+      try { t = localStorage.getItem("theme") || "auto"; } catch (e) {}
+      if (t !== "auto") document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>Let Them Fight · Research Software Support</title>
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/site.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/study.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/NEBULA_2.0/hugo-ported/">Research Software Support</a>
+    <nav>
+      <a href="/NEBULA_2.0/hugo-ported/">Lessons</a>
+      <a href="/NEBULA_2.0/hugo-ported/main/about.html">About</a><a href="/NEBULA_2.0/hugo-ported/main/yellowpages.html">Yellow Pages</a><a href="/NEBULA_2.0/hugo-ported/main/contribute.html">Contribute</a><a href="/NEBULA_2.0/hugo-ported/main/workshops.html">Workshops</a>
+      <a href="/NEBULA_2.0/hugo-ported/poc.html">About this PoC</a>
+    </nav>
+    <div id="search" class="search"></div>
+    <button type="button" class="theme-toggle" id="theme-toggle" title="Colour scheme">Auto</button>
+  </header>
+
+  <main class="page" data-pagefind-body>
+    
+
+<header class="page-header">
+  <div class="breadcrumb"><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/index.html">Generative AI</a></div>
+  <h1>Let Them Fight</h1>
+  <div class="page-meta">
+    <span class="badge badge-exercise">exercise</span>
+    <a class="edit-link" href="https://github.com/OleMussmann/NEBULA_2.0/edit/main/ported/hugo/content/modules/gen-ai/exercise_battle.md">Edit this page</a>
+  </div>
+</header>
+<nav class="toc"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#exercise-1-compare-different-llm-models-15-mins">Exercise 1: Compare Different LLM Models (15 mins)</a></li>
+  </ul>
+</nav></nav>
+
+<div class="callout callout-exercise">
+  <div class="callout-title">Exercise</div>
+  
+
+<h2 id="exercise-1-compare-different-llm-models-15-mins">Exercise 1: Compare Different LLM Models (15 mins)</h2>
+<ul>
+<li>Discuss with two generative AI models at the same time, use <a href="https://arena.ai">arena.ai</a> in <strong>battle mode</strong> — two AIs answer the same prompt, you vote for the better response.</li>
+<li>Indicate after each round which one is better
+<ul>
+<li>If one &ldquo;wins&rdquo; a round, it&rsquo;s answers will be used as context for the follow-up questions for <em>both</em> models</li>
+<li>Be aware that they will be <em>very</em> confident in their approaches. Make sure to understand and judge every aspect of the discussion.</li>
+</ul>
+</li>
+</ul>
+<div style="text-align:left; margin-top:1rem;">
+  <p><strong>Round 1 — "Easy"</strong></p>
+  <blockquote style="margin:0.3rem 0 1rem 1rem; border-left:3px solid var(--color-border-concept); padding-left:0.8rem; color:var(--color-prose);">
+    I plan to wash my car. The car wash is 50m away. Should I take the car or go by foot?
+  </blockquote>
+  <p><strong>Round 2 — "Complex"</strong></p>
+  <blockquote style="margin:0.3rem 0 1rem 1rem; border-left:3px solid var(--color-border-accent); padding-left:0.8rem; color:var(--color-prose);">
+    <p>I have 10GB of spectral measurement data I'd like to analyze. Which programming language should I use, and why?</p>
+    <p>This is intentionally incomplete — iterate, add constraints, push for a concrete architecture.</p>
+  </blockquote>
+  <p><strong>Reflection</strong> — What are the AIs doing well? Where do they struggle?</p>
+</div>
+
+</div>
+
+<nav class="prev-next">
+  <span><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/exercise_client_settings.html">← Client Settings</a></span>
+  <span><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/slides-intro.html">Introduction Slides →</a></span>
+</nav>
+
+
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Lesson content © Netherlands eScience Center,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (images: see credits);
+      source: <a href="https://github.com/esciencecenter-digital-skills/research-software-support">research-software-support</a>.</p>
+    <p>Hugo variant (ported content) of the <a href="https://github.com/OleMussmann/NEBULA_2.0">NEBULA successor PoC</a>.</p>
+  </footer>
+
+  <script src="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("theme-toggle");
+      const order = ["auto", "light", "dark"];
+      const label = { auto: "Auto", light: "Light", dark: "Dark" };
+      let t = document.documentElement.dataset.theme || "auto";
+      btn.textContent = label[t];
+      btn.addEventListener("click", () => {
+        t = order[(order.indexOf(t) + 1) % order.length];
+        if (t === "auto") delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = t;
+        try { localStorage.setItem("theme", t); } catch (e) {}
+        btn.textContent = label[t];
+      });
+    })();
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.PagefindUI) new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
+    });
+  </script>
+</body>
+</html>

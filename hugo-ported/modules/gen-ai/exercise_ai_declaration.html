@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    
+    
+    (() => {
+      let t = "auto";
+      try { t = localStorage.getItem("theme") || "auto"; } catch (e) {}
+      if (t !== "auto") document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>AI Declaration · Research Software Support</title>
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/site.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/study.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/NEBULA_2.0/hugo-ported/">Research Software Support</a>
+    <nav>
+      <a href="/NEBULA_2.0/hugo-ported/">Lessons</a>
+      <a href="/NEBULA_2.0/hugo-ported/main/about.html">About</a><a href="/NEBULA_2.0/hugo-ported/main/yellowpages.html">Yellow Pages</a><a href="/NEBULA_2.0/hugo-ported/main/contribute.html">Contribute</a><a href="/NEBULA_2.0/hugo-ported/main/workshops.html">Workshops</a>
+      <a href="/NEBULA_2.0/hugo-ported/poc.html">About this PoC</a>
+    </nav>
+    <div id="search" class="search"></div>
+    <button type="button" class="theme-toggle" id="theme-toggle" title="Colour scheme">Auto</button>
+  </header>
+
+  <main class="page" data-pagefind-body>
+    
+
+<header class="page-header">
+  <div class="breadcrumb"><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/index.html">Generative AI</a></div>
+  <h1>AI Declaration</h1>
+  <div class="page-meta">
+    <span class="badge badge-exercise">exercise</span>
+    <a class="edit-link" href="https://github.com/OleMussmann/NEBULA_2.0/edit/main/ported/hugo/content/modules/gen-ai/exercise_ai_declaration.md">Edit this page</a>
+  </div>
+</header>
+<nav class="toc"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#exercise-3-ai-declaration-15-mins">Exercise 3: AI Declaration (15 mins)</a></li>
+  </ul>
+</nav></nav>
+
+<div class="callout callout-exercise">
+  <div class="callout-title">Exercise</div>
+  
+
+<h2 id="exercise-3-ai-declaration-15-mins">Exercise 3: AI Declaration (15 mins)</h2>
+<ul>
+<li>Read up about the AI Declaration tool <a href="https://ai-declaration.org/">https://ai-declaration.org/</a></li>
+<li>Add an <code>aidecl.yaml</code> to one of your projects</li>
+</ul>
+
+</div>
+
+<nav class="prev-next">
+  <span><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/prompt-engineering.html">← Prompt Engineering</a></span>
+  <span><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/exercise_client_settings.html">Client Settings →</a></span>
+</nav>
+
+
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Lesson content © Netherlands eScience Center,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (images: see credits);
+      source: <a href="https://github.com/esciencecenter-digital-skills/research-software-support">research-software-support</a>.</p>
+    <p>Hugo variant (ported content) of the <a href="https://github.com/OleMussmann/NEBULA_2.0">NEBULA successor PoC</a>.</p>
+  </footer>
+
+  <script src="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("theme-toggle");
+      const order = ["auto", "light", "dark"];
+      const label = { auto: "Auto", light: "Light", dark: "Dark" };
+      let t = document.documentElement.dataset.theme || "auto";
+      btn.textContent = label[t];
+      btn.addEventListener("click", () => {
+        t = order[(order.indexOf(t) + 1) % order.length];
+        if (t === "auto") delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = t;
+        try { localStorage.setItem("theme", t); } catch (e) {}
+        btn.textContent = label[t];
+      });
+    })();
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.PagefindUI) new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
+    });
+  </script>
+</body>
+</html>

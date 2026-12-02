@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    
+    
+    (() => {
+      let t = "auto";
+      try { t = localStorage.getItem("theme") || "auto"; } catch (e) {}
+      if (t !== "auto") document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>Copyright · Research Software Support</title>
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/site.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/study.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/NEBULA_2.0/hugo-ported/">Research Software Support</a>
+    <nav>
+      <a href="/NEBULA_2.0/hugo-ported/">Lessons</a>
+      <a href="/NEBULA_2.0/hugo-ported/main/about.html">About</a><a href="/NEBULA_2.0/hugo-ported/main/yellowpages.html">Yellow Pages</a><a href="/NEBULA_2.0/hugo-ported/main/contribute.html">Contribute</a><a href="/NEBULA_2.0/hugo-ported/main/workshops.html">Workshops</a>
+      <a href="/NEBULA_2.0/hugo-ported/poc.html">About this PoC</a>
+    </nav>
+    <div id="search" class="search"></div>
+    <button type="button" class="theme-toggle" id="theme-toggle" title="Colour scheme">Auto</button>
+  </header>
+
+  <main class="page" data-pagefind-body>
+    
+
+<header class="page-header">
+  <div class="breadcrumb"><a href="/NEBULA_2.0/hugo-ported/modules/licenses/index.html">Software Licenses</a></div>
+  <h1>Copyright</h1>
+  <div class="page-meta">
+    
+    <a class="edit-link" href="https://github.com/OleMussmann/NEBULA_2.0/edit/main/ported/hugo/content/modules/licenses/copyright.md">Edit this page</a>
+  </div>
+</header>
+<nav class="toc"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#copyright-and-software-2-minutes">Copyright and software (2 minutes)</a></li>
+  </ul>
+</nav></nav>
+
+
+
+<h2 id="copyright-and-software-2-minutes">Copyright and software (2 minutes)</h2>
+<p>Creative works, like books, paintings and music, but also scientific articles and software, are covered by copyright. Copyright is a legal construct that gives the owner of the copyright on a work the exclusive right to reproduce, modify, publicly perform and distribute the work. As a result, anyone who is not the copyright holder needs to have permission from the copyright holder to also be able to do so.</p>
+<p>Newly created works are automatically covered by copyright. This copyright is owned by the creator of the work, unless they were employed and created the work as part of their employment, in which case their employer owns the work. If multiple persons or organisations contribute to a work, then they each own a share of the copyright, and all need to give permission for others to be able to do any of the things protected by copyright. This permission is called a <em>license</em>.</p>
+<p>Creative works can depend on each other. Books for example can be translated, or turned into a stage play or a TV series. This creates a new work, which is known as a derivative work. A derivative work has its own copyright, because creating a translation or adaptation is itself a creative process. Like in a collaborative work, both the owner of the original copyright and the owner of the copyright on the derived adaptation need to give permission to reproduce and distribute the derived work.</p>
+<p>Software is a bit different from books or films or even databases because software is not only a collection of words and symbols, but also a machine that is used for something. As a result, working processes around software are quite different from those around books or films. Although it&rsquo;s bad practice, researchers quite often take a script from a colleague and modify it a bit so that it does what they want. A film director would be surprised indeed if you suggested they take a script from an existing film, change the dialog in the third act a bit, and then shoot it, but in software that&rsquo;s common. No novelist downloads ready-made paragraphs and chapters from the Internet and glues them together into a novel, but this is essentially how all modern software is developed.</p>
+<p>As a result, software and copyright is a bit of a specialist topic, but one that cannot be avoided because of the automatic nature of copyright and the fact that science is a collaborative enterprise. Universities therefore need a policy to govern what their employees should do and can&rsquo;t do with respect to the software they develop and use, and that policy needs to include something specifically about licensing software.</p>
+
+
+<nav class="prev-next">
+  <span><a href="/NEBULA_2.0/hugo-ported/modules/licenses/ex_finding_the_license.html">← Find the license</a></span>
+  <span><a href="/NEBULA_2.0/hugo-ported/modules/licenses/slides.html">Software Licensing →</a></span>
+</nav>
+
+
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Lesson content © Netherlands eScience Center,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (images: see credits);
+      source: <a href="https://github.com/esciencecenter-digital-skills/research-software-support">research-software-support</a>.</p>
+    <p>Hugo variant (ported content) of the <a href="https://github.com/OleMussmann/NEBULA_2.0">NEBULA successor PoC</a>.</p>
+  </footer>
+
+  <script src="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("theme-toggle");
+      const order = ["auto", "light", "dark"];
+      const label = { auto: "Auto", light: "Light", dark: "Dark" };
+      let t = document.documentElement.dataset.theme || "auto";
+      btn.textContent = label[t];
+      btn.addEventListener("click", () => {
+        t = order[(order.indexOf(t) + 1) % order.length];
+        if (t === "auto") delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = t;
+        try { localStorage.setItem("theme", t); } catch (e) {}
+        btn.textContent = label[t];
+      });
+    })();
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.PagefindUI) new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
+    });
+  </script>
+</body>
+</html>

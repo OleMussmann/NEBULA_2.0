@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    
+    
+    (() => {
+      let t = "auto";
+      try { t = localStorage.getItem("theme") || "auto"; } catch (e) {}
+      if (t !== "auto") document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>Further reading · Research Software Support</title>
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/site.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/study.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/NEBULA_2.0/hugo-ported/">Research Software Support</a>
+    <nav>
+      <a href="/NEBULA_2.0/hugo-ported/">Lessons</a>
+      <a href="/NEBULA_2.0/hugo-ported/main/about.html">About</a><a href="/NEBULA_2.0/hugo-ported/main/yellowpages.html">Yellow Pages</a><a href="/NEBULA_2.0/hugo-ported/main/contribute.html">Contribute</a><a href="/NEBULA_2.0/hugo-ported/main/workshops.html">Workshops</a>
+      <a href="/NEBULA_2.0/hugo-ported/poc.html">About this PoC</a>
+    </nav>
+    <div id="search" class="search"></div>
+    <button type="button" class="theme-toggle" id="theme-toggle" title="Colour scheme">Auto</button>
+  </header>
+
+  <main class="page" data-pagefind-body>
+    
+
+<header class="page-header">
+  <div class="breadcrumb"><a href="/NEBULA_2.0/hugo-ported/modules/softwarelandscape/index.html">The Research Software Landscape</a></div>
+  <h1>Further reading</h1>
+  <div class="page-meta">
+    
+    <a class="edit-link" href="https://github.com/OleMussmann/NEBULA_2.0/edit/main/ported/hugo/content/modules/softwarelandscape/reading.md">Edit this page</a>
+  </div>
+</header>
+<nav class="toc"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#fair-software">FAIR software</a>
+      <ul>
+        <li><a href="#fair-principles-15-minutes">FAIR principles (15 minutes)</a></li>
+        <li><a href="#fair-software-10-minutes">FAIR software (10 minutes)</a></li>
+        <li><a href="#fair-software-20-minutes-optional">FAIR software (20 minutes, optional)</a></li>
+        <li><a href="#fair-research-software-principles-adoption">FAIR Research Software Principles adoption</a></li>
+      </ul>
+    </li>
+  </ul>
+</nav></nav>
+
+
+
+<h1 id="reading-material">Reading material</h1>
+
+
+<h2 id="fair-software">FAIR software</h2>
+<p>Follow the links below to read about other resources related to the FAIR principles for research software.</p>
+
+
+<h3 id="fair-principles-15-minutes">FAIR principles (15 minutes)</h3>
+<p>The FAIR principles were originally introduced in <a href="https://doi.org/10.1038/sdata.2016.18">this paper by Wilkinson et al.</a>.
+This paper is a good starting point to learn more about FAIR, but if you are already familiar with the concept, a quick skim of the paper should do.
+The most important take-away from this particular paper is the point that FAIR, while originally a data-specific concept, was designed with other digital objects in mind as well.</p>
+
+
+<h3 id="fair-software-10-minutes">FAIR software (10 minutes)</h3>
+<p>To extend the FAIR principles to software, the <a href="https://force11.org/groups/fair-4-research-software-fair4rs-working-group/">FAIR 4 Research Software working group</a> was formed.</p>
+<p>The FAIR4RS Principles were <a href="https://doi.org/10.15497/RDA00068">released in 2022</a>, and since then there have been many efforts for adopting them.</p>
+<p>Their paper <a href="https://doi.org/10.1038/s41597-022-01710-x">Introducing the FAIR principles for research software</a> describes in more practical terms how FAIR can be applied to software.</p>
+
+
+<h3 id="fair-software-20-minutes-optional">FAIR software (20 minutes, optional)</h3>
+<p>While the interpretation of the FAIR4RS working group has been the dominant set of principles since its publication, it was not the first attempt to apply FAIR to software.
+<a href="https://doi.org/10.3233/ds-190026">This paper by Anna Lena Lamprecht et al.</a> was published a few years earlier, and also described an extension of the FAIR principles for software.
+The paper is a more elaborate in its descriptions of software, the different aspects of software, and how they are or are not addressed by FAIR.
+It is a good read if you want to get a deeper understanding of software and its relation to the FAIR principles.</p>
+
+
+<h3 id="fair-research-software-principles-adoption">FAIR Research Software Principles adoption</h3>
+<p>The blog post <a href="https://www.researchsoft.org/blog/2024-03/">The FAIR for Research Software Principles after two years: an adoption update</a> contains a summary of these efforts.</p>
+
+
+<nav class="prev-next">
+  <span></span>
+  <span><a href="/NEBULA_2.0/hugo-ported/modules/softwarelandscape/exercise3.html">Role playing →</a></span>
+</nav>
+
+
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Lesson content © Netherlands eScience Center,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (images: see credits);
+      source: <a href="https://github.com/esciencecenter-digital-skills/research-software-support">research-software-support</a>.</p>
+    <p>Hugo variant (ported content) of the <a href="https://github.com/OleMussmann/NEBULA_2.0">NEBULA successor PoC</a>.</p>
+  </footer>
+
+  <script src="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("theme-toggle");
+      const order = ["auto", "light", "dark"];
+      const label = { auto: "Auto", light: "Light", dark: "Dark" };
+      let t = document.documentElement.dataset.theme || "auto";
+      btn.textContent = label[t];
+      btn.addEventListener("click", () => {
+        t = order[(order.indexOf(t) + 1) % order.length];
+        if (t === "auto") delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = t;
+        try { localStorage.setItem("theme", t); } catch (e) {}
+        btn.textContent = label[t];
+      });
+    })();
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.PagefindUI) new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
+    });
+  </script>
+</body>
+</html>

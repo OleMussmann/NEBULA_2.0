@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    
+    
+    (() => {
+      let t = "auto";
+      try { t = localStorage.getItem("theme") || "auto"; } catch (e) {}
+      if (t !== "auto") document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>Further reading · Research Software Support</title>
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/site.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/study.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/NEBULA_2.0/hugo-ported/">Research Software Support</a>
+    <nav>
+      <a href="/NEBULA_2.0/hugo-ported/">Lessons</a>
+      <a href="/NEBULA_2.0/hugo-ported/main/about.html">About</a><a href="/NEBULA_2.0/hugo-ported/main/yellowpages.html">Yellow Pages</a><a href="/NEBULA_2.0/hugo-ported/main/contribute.html">Contribute</a><a href="/NEBULA_2.0/hugo-ported/main/workshops.html">Workshops</a>
+      <a href="/NEBULA_2.0/hugo-ported/poc.html">About this PoC</a>
+    </nav>
+    <div id="search" class="search"></div>
+    <button type="button" class="theme-toggle" id="theme-toggle" title="Colour scheme">Auto</button>
+  </header>
+
+  <main class="page" data-pagefind-body>
+    
+
+<header class="page-header">
+  <div class="breadcrumb"><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/index.html">Generative AI</a></div>
+  <h1>Further reading</h1>
+  <div class="page-meta">
+    
+    <a class="edit-link" href="https://github.com/OleMussmann/NEBULA_2.0/edit/main/ported/hugo/content/modules/gen-ai/resources.md">Edit this page</a>
+  </div>
+</header>
+<nav class="toc"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#resources-and-further-reading">Resources and further reading:</a></li>
+  </ul>
+</nav></nav>
+
+
+
+<h2 id="resources-and-further-reading">Resources and further reading:</h2>
+<p>Primary lesson materials used for the comparison:</p>
+<ul>
+<li><a href="https://github.com/esciencecenter-digital-skills/coding-with-ai/blob/add_good_practices/episodes/3-ethics-reliability-and-security.md">Ethics, Reliability and Security</a></li>
+<li><a href="https://github.com/esciencecenter-digital-skills/coding-with-ai/blob/add_good_practices/episodes/4-good-practices.md">Good Practices</a></li>
+<li><a href="https://carpentries-incubator.github.io/genai-implications-novice/index.html">GenAI implications for novices</a></li>
+<li><a href="https://southampton-rsg-training.github.io/ai-fundamentals-for-researchers/index.html">AI fundamentals for researchers</a></li>
+<li><a href="https://cbds.gitlab.io/estp_2026/open-source-open-data/slides/genAI/index.html">Open-source and open-data GenAI slides</a></li>
+<li><a href="https://coderefinery.github.io/coding-with-ai/">CodeRefinery: Responsible Use of Generative AI in Assisted Coding</a></li>
+</ul>
+<p>Additional supporting references consulted:</p>
+<ul>
+<li><a href="https://southampton-rsg-training.github.io/coding-with-ai/">Southampton: Coding with AI</a></li>
+<li><a href="https://southampton-rsg-training.github.io/research-software-ai-tools/aio.html">Southampton: Developing Research Software with AI Tools</a></li>
+<li><a href="https://carpentries-incubator.github.io/machine-learning-responsible-python/">Carpentries: Responsible machine learning in Python</a></li>
+<li><a href="https://carpentries-incubator.github.io/fair-research-software/">Carpentries: Building Better Research Software</a></li>
+</ul>
+
+
+<nav class="prev-next">
+  <span></span>
+  <span><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/prompt-engineering.html">Prompt Engineering →</a></span>
+</nav>
+
+
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Lesson content © Netherlands eScience Center,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (images: see credits);
+      source: <a href="https://github.com/esciencecenter-digital-skills/research-software-support">research-software-support</a>.</p>
+    <p>Hugo variant (ported content) of the <a href="https://github.com/OleMussmann/NEBULA_2.0">NEBULA successor PoC</a>.</p>
+  </footer>
+
+  <script src="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("theme-toggle");
+      const order = ["auto", "light", "dark"];
+      const label = { auto: "Auto", light: "Light", dark: "Dark" };
+      let t = document.documentElement.dataset.theme || "auto";
+      btn.textContent = label[t];
+      btn.addEventListener("click", () => {
+        t = order[(order.indexOf(t) + 1) % order.length];
+        if (t === "auto") delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = t;
+        try { localStorage.setItem("theme", t); } catch (e) {}
+        btn.textContent = label[t];
+      });
+    })();
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.PagefindUI) new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
+    });
+  </script>
+</body>
+</html>

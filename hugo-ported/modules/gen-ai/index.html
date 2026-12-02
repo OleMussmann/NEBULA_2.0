@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    
+    
+    (() => {
+      let t = "auto";
+      try { t = localStorage.getItem("theme") || "auto"; } catch (e) {}
+      if (t !== "auto") document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>Generative AI · Research Software Support</title>
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/site.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/study.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/NEBULA_2.0/hugo-ported/">Research Software Support</a>
+    <nav>
+      <a href="/NEBULA_2.0/hugo-ported/">Lessons</a>
+      <a href="/NEBULA_2.0/hugo-ported/main/about.html">About</a><a href="/NEBULA_2.0/hugo-ported/main/yellowpages.html">Yellow Pages</a><a href="/NEBULA_2.0/hugo-ported/main/contribute.html">Contribute</a><a href="/NEBULA_2.0/hugo-ported/main/workshops.html">Workshops</a>
+      <a href="/NEBULA_2.0/hugo-ported/poc.html">About this PoC</a>
+    </nav>
+    <div id="search" class="search"></div>
+    <button type="button" class="theme-toggle" id="theme-toggle" title="Colour scheme">Auto</button>
+  </header>
+
+  <main class="page" data-pagefind-body>
+    
+
+
+<header class="page-header">
+  
+  <h1>Generative AI</h1>
+  <div class="page-meta">
+    
+    <a class="edit-link" href="https://github.com/OleMussmann/NEBULA_2.0/edit/main/ported/hugo/content/modules/gen-ai/_index.md">Edit this page</a>
+  </div>
+</header>
+
+
+<p>In this module you will learn to answer the following questions:</p>
+<ul>
+<li>Explain where Gen AI fits in the wider AI landscape</li>
+<li>Compare models, products and deployment options</li>
+<li>Advise on privacy, security, bias, reliability and research integrity</li>
+<li>Connect AI use to reproducible and sustainable research practice</li>
+<li>Help researchers document and declare AI use clearly</li>
+<li>Which questions can we not answer yet?</li>
+</ul>
+<p><em>Thumbnail:</em> <a href="https://www.flickr.com/photos/arthur-caranta/3061094186/">Photo</a> by <a href="https://www.flickr.com/photos/arthur-caranta/">Arthur Caranta</a> under <a href="https://creativecommons.org/licenses/by-sa/2.0/deed.en">CC BY-SA 2.0</a>, cropped.</p>
+
+
+  <h2>Pages in this module</h2>
+  <ol class="page-list">
+    <li><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/slides-intro.html">Introduction Slides</a> <span class="badge badge-slides">slides</span></li><li><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/exercise_battle.html">Let Them Fight</a> <span class="badge badge-exercise">exercise</span></li><li><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/exercise_client_settings.html">Client Settings</a> <span class="badge badge-exercise">exercise</span></li><li><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/exercise_ai_declaration.html">AI Declaration</a> <span class="badge badge-exercise">exercise</span></li><li><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/prompt-engineering.html">Prompt Engineering</a></li><li><a href="/NEBULA_2.0/hugo-ported/modules/gen-ai/resources.html">Further reading</a></li>
+  </ol>
+
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Lesson content © Netherlands eScience Center,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (images: see credits);
+      source: <a href="https://github.com/esciencecenter-digital-skills/research-software-support">research-software-support</a>.</p>
+    <p>Hugo variant (ported content) of the <a href="https://github.com/OleMussmann/NEBULA_2.0">NEBULA successor PoC</a>.</p>
+  </footer>
+
+  <script src="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("theme-toggle");
+      const order = ["auto", "light", "dark"];
+      const label = { auto: "Auto", light: "Light", dark: "Dark" };
+      let t = document.documentElement.dataset.theme || "auto";
+      btn.textContent = label[t];
+      btn.addEventListener("click", () => {
+        t = order[(order.indexOf(t) + 1) % order.length];
+        if (t === "auto") delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = t;
+        try { localStorage.setItem("theme", t); } catch (e) {}
+        btn.textContent = label[t];
+      });
+    })();
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.PagefindUI) new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    
+    
+    (() => {
+      let t = "auto";
+      try { t = localStorage.getItem("theme") || "auto"; } catch (e) {}
+      if (t !== "auto") document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <title>Research Software Support</title>
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/site.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/css/study.css">
+  <link rel="stylesheet" href="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.css">
+	<meta name="generator" content="Hugo 0.170.0">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/NEBULA_2.0/hugo-ported/">Research Software Support</a>
+    <nav>
+      <a href="/NEBULA_2.0/hugo-ported/">Lessons</a>
+      <a href="/NEBULA_2.0/hugo-ported/main/about.html">About</a><a href="/NEBULA_2.0/hugo-ported/main/yellowpages.html">Yellow Pages</a><a href="/NEBULA_2.0/hugo-ported/main/contribute.html">Contribute</a><a href="/NEBULA_2.0/hugo-ported/main/workshops.html">Workshops</a>
+      <a href="/NEBULA_2.0/hugo-ported/poc.html">About this PoC</a>
+    </nav>
+    <div id="search" class="search"></div>
+    <button type="button" class="theme-toggle" id="theme-toggle" title="Colour scheme">Auto</button>
+  </header>
+
+  <main class="page" data-pagefind-body>
+    
+
+<h1>Research Software Support</h1>
+
+  
+  
+    
+      <h2>Getting Started</h2>
+      <div class="cards">
+        
+          <a class="card" href="/NEBULA_2.0/hugo-ported/modules/softwarelandscape/index.html">
+            <img src="/NEBULA_2.0/hugo-ported/modules/softwarelandscape/media/thumbnail-landscape.jpg" alt="" loading="lazy">
+            <span class="card-title">The Research Software Landscape</span>
+            <span class="card-text">What role does software play in the scientific landscape? What initiatives exist to support research software?</span>
+          </a>
+        
+      </div>
+    
+  
+    
+      <h2>Developing Software</h2>
+      <div class="cards">
+        
+          <a class="card" href="/NEBULA_2.0/hugo-ported/modules/gen-ai/index.html">
+            <img src="/NEBULA_2.0/hugo-ported/modules/gen-ai/media/thumbnail-gen-ai.jpg" alt="" loading="lazy">
+            <span class="card-title">Generative AI</span>
+            <span class="card-text">Best practices for using Generative AI in Research Software</span>
+          </a>
+        
+      </div>
+    
+  
+    
+      <h2>Sharing Software</h2>
+      <div class="cards">
+        
+          <a class="card" href="/NEBULA_2.0/hugo-ported/modules/licenses/index.html">
+            <img src="/NEBULA_2.0/hugo-ported/modules/licenses/media/thumbnail-licenses.png" alt="" loading="lazy">
+            <span class="card-title">Software Licenses</span>
+            <span class="card-text">What are software licenses, copyright and open-source, how are they related and why is it important to think about?</span>
+          </a>
+        
+      </div>
+    
+  
+
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Lesson content © Netherlands eScience Center,
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (images: see credits);
+      source: <a href="https://github.com/esciencecenter-digital-skills/research-software-support">research-software-support</a>.</p>
+    <p>Hugo variant (ported content) of the <a href="https://github.com/OleMussmann/NEBULA_2.0">NEBULA successor PoC</a>.</p>
+  </footer>
+
+  <script src="/NEBULA_2.0/hugo-ported/pagefind/pagefind-ui.js"></script>
+  <script>
+    (() => {
+      const btn = document.getElementById("theme-toggle");
+      const order = ["auto", "light", "dark"];
+      const label = { auto: "Auto", light: "Light", dark: "Dark" };
+      let t = document.documentElement.dataset.theme || "auto";
+      btn.textContent = label[t];
+      btn.addEventListener("click", () => {
+        t = order[(order.indexOf(t) + 1) % order.length];
+        if (t === "auto") delete document.documentElement.dataset.theme;
+        else document.documentElement.dataset.theme = t;
+        try { localStorage.setItem("theme", t); } catch (e) {}
+        btn.textContent = label[t];
+      });
+    })();
+    window.addEventListener("DOMContentLoaded", () => {
+      if (window.PagefindUI) new PagefindUI({ element: "#search", showSubResults: true, showImages: false });
+    });
+  </script>
+</body>
+</html>
