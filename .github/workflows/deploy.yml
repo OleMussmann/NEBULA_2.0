@@ -1,4 +1,4 @@
-# Builds all three variants on every push to main, runs the browser checks
+# Builds all six variants on every push to main, runs the browser checks
 # and publishes _site/NEBULA_2.0/ to the gh-pages branch, which GitHub Pages
 # serves at https://olemussmann.github.io/NEBULA_2.0/.
 #
@@ -27,12 +27,12 @@ jobs:
 
       - uses: cachix/install-nix-action@v31
 
-      - name: Build all three variants
+      - name: Build all six variants (three generators, NEBULA-style and ported)
         run: nix develop --command make site
 
       - name: Browser checks
         run: |
-          for v in quarto hugo starlight; do
+          for v in quarto hugo starlight quarto-ported hugo-ported starlight-ported; do
             nix develop .#verify --command make verify-$v
           done
 

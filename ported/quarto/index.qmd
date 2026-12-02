@@ -1,0 +1,42 @@
+---
+title: Research Software Support
+page-layout: full
+repo-actions: false
+from: markdown
+# One card grid per category, in this order; modules are matched by the
+# `category` in their index.qmd and sorted by `order`.
+listing:
+  - id: getting-started
+    contents: modules/*/index.qmd
+    include: {category: "Getting Started"}
+    sort: order
+    type: grid
+    fields: [image, title, description]
+  - id: developing-software
+    contents: modules/*/index.qmd
+    include: {category: "Developing Software"}
+    sort: order
+    type: grid
+    fields: [image, title, description]
+  - id: sharing-software
+    contents: modules/*/index.qmd
+    include: {category: "Sharing Software"}
+    sort: order
+    type: grid
+    fields: [image, title, description]
+---
+
+## Getting Started
+
+::: {#getting-started}
+:::
+
+## Developing Software
+
+::: {#developing-software}
+:::
+
+## Sharing Software
+
+::: {#sharing-software}
+:::

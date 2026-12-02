@@ -34,7 +34,7 @@ jobs:
       - uses: cachix/install-nix-action@v31
         if: github.event.action != 'closed'
 
-      - name: Build all three variants
+      - name: Build all six variants (three generators, NEBULA-style and ported)
         if: github.event.action != 'closed'
         run: nix develop --command make site
 
@@ -47,6 +47,6 @@ jobs:
       - name: Browser checks
         if: github.event.action != 'closed'
         run: |
-          for v in quarto hugo starlight; do
+          for v in quarto hugo starlight quarto-ported hugo-ported starlight-ported; do
             nix develop .#verify --command make verify-$v
           done

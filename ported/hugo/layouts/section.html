@@ -1,0 +1,11 @@
+{{ define "main" }}
+{{/* A module's landing page: learning objectives, then its pages. */}}
+{{ partial "page-header.html" . }}
+{{ .Content }}
+{{ with .Pages }}
+  <h2>Pages in this module</h2>
+  <ol class="page-list">
+    {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if in (slice "exercise" "slides") .Type }} <span class="badge badge-{{ .Type }}">{{ .Type }}</span>{{ end }}</li>{{ end }}
+  </ol>
+{{ end }}
+{{ end }}

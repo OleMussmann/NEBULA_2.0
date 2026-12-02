@@ -6,6 +6,7 @@ headless Chromium with Playwright. Expected content is read from content/,
 so nothing here is hard-coded per lesson.
 
   python3 tools/verify_site.py quarto --site quarto/_site [--shots DIR] [--theme DIR]
+  python3 tools/verify_site.py quarto-ported --site ported/quarto/_site
 
 Needs network access: decks load reveal.js and escience_theme from jsDelivr.
 --theme DIR answers the escience_theme requests from a local checkout
@@ -78,27 +79,40 @@ def starlight_scheme(page: Page, scheme: str) -> None:
     page.locator("starlight-theme-select select").first.select_option(scheme)
 
 
+# page: a text page; study: a slides page (its study view); deck: the deck;
+# module: where a hub card leads. The NEBULA-style variants open a module
+# on its first page and show the page bar; the ported ones (content in the
+# generator's own format, tools/port.py) open it on its index page
+# (learning objectives + thumbnail credit) and use the generator's own
+# navigation (`nav`: an element listing the module's pages in order).
+NEBULA_STYLE = dict(
+    page="modules/{m}/{stem}.html",
+    study="modules/{m}/{stem}.html",
+    deck="modules/{m}/{stem}.deck.html",
+    main="main/{stem}.html",
+    example_link_page="poc.html",
+    edit="/edit/main/content/modules/{m}/{stem}.md",
+    ported=False,
+)
 VARIANTS = {
-    "quarto": dict(
-        page="modules/{m}/{stem}.html",        # text page / study view
-        main="main/{stem}.html",
-        example_link_page="poc.html",
-        search=quarto_search,
-        scheme=quarto_scheme,
+    "quarto": dict(NEBULA_STYLE, search=quarto_search, scheme=quarto_scheme),
+    "hugo": dict(NEBULA_STYLE, search=pagefind_search, scheme=hugo_scheme),
+    "starlight": dict(NEBULA_STYLE, search=starlight_search, scheme=starlight_scheme),
+    "quarto-ported": dict(
+        NEBULA_STYLE, ported=True, search=quarto_search, scheme=quarto_scheme,
+        study="modules/{m}/{stem}.study.html",
+        module="modules/{m}/index.html", nav="#quarto-sidebar",
+        edit="/edit/main/ported/quarto/modules/{m}/index.qmd",
     ),
-    "hugo": dict(
-        page="modules/{m}/{stem}.html",
-        main="main/{stem}.html",
-        example_link_page="poc.html",
-        search=pagefind_search,
-        scheme=hugo_scheme,
+    "hugo-ported": dict(
+        NEBULA_STYLE, ported=True, search=pagefind_search, scheme=hugo_scheme,
+        module="modules/{m}/index.html", nav=".page-list",
+        edit="/edit/main/ported/hugo/content/modules/{m}/_index.md",
     ),
-    "starlight": dict(
-        page="modules/{m}/{stem}.html",
-        main="main/{stem}.html",
-        example_link_page="poc.html",
-        search=starlight_search,
-        scheme=starlight_scheme,
+    "starlight-ported": dict(
+        NEBULA_STYLE, ported=True, search=starlight_search, scheme=starlight_scheme,
+        module="modules/{m}.html", nav="nav.sidebar",
+        edit="/edit/main/ported/starlight/src/content/docs/modules/{m}/index.md",
     ),
 }
 
@@ -259,7 +273,7 @@ def main() -> int:
                 cat = m.meta.get("category", "")
                 r.check(f"hub lists {m.slug} under '{cat}'",
                         in_order(text, [cat, m.meta["title"]]) and m.meta["abstract"] in text)
-                img = page.locator(f"img[src*='{m.slug}/media/{m.meta['thumbnail']}']").first
+                img = page.locator(f"a[href*='modules/{m.slug}'] img").first
                 loaded = img.count() and img.evaluate("i => i.complete && i.naturalWidth > 0")
                 r.check(f"hub thumbnail for {m.slug} loads", bool(loaded))
             cats = [c for c in src.category_order
@@ -267,22 +281,43 @@ def main() -> int:
             r.check("hub categories in categoryOrder", in_order(text, cats), " > ".join(cats))
             shot("hub")
 
-            # 2. modules: the hub card opens the first page; every module page
-            #    shows the page bar (all pages in order, type icons, current one
-            #    marked); the module index.md body (the thumbnail's photo
-            #    credit) is in the page footer
+            # 2. modules. NEBULA style: the hub card opens the first page;
+            #    every module page shows the page bar (all pages in order,
+            #    type icons, current one marked); the module index.md body
+            #    (the thumbnail's photo credit) is in the page footer.
+            #    Ported: the hub card opens the module's index page, which
+            #    shows the credit; the generator's navigation lists the
+            #    module's pages in order.
             for m in visible:
                 page.goto(base)
-                page.locator(f"a:has(img[src*='{m.slug}/media/'])").first.click()
+                page.locator(f"a[href*='modules/{m.slug}']:has(img)").first.click()
                 page.wait_for_load_state()
                 first = m.pages[0]
+                hrefs = re.findall(r'href="([^"]+)"', m.body)
+                if v["ported"]:
+                    want = v["module"].format(m=m.slug)
+                    r.check(f"hub card {m.slug} opens the module page", page.url.split("#")[0].endswith(want),
+                            page.url)
+                    titles = [p.meta.get("title", p.stem) for p in m.pages
+                              if not (p is first and p.type == "info")]
+                    nav = page.locator(v["nav"]).first
+                    got = nav.inner_text() if nav.count() else ""
+                    r.check(f"{m.slug}: navigation lists the module's pages in order",
+                            in_order(got, titles), " > ".join(titles))
+                    if m.slug == visible[0].slug:
+                        shot("module")
+                    missing = [h for h in hrefs if not page.evaluate(
+                        "h => [...document.querySelectorAll('a')].some(a => a.getAttribute('href') === h)", h)]
+                    r.check(f"{m.slug}: thumbnail credit on the module page", not missing,
+                            ", ".join(missing[:2]))
+                    continue
                 r.check(f"hub card {m.slug} opens its first page ({first.stem})",
                         page.url.split("#")[0].endswith(
                             v["page"].format(m=m.slug, stem=first.stem)), page.url)
                 titles = [p.meta.get("title", p.stem) for p in m.pages]
                 for p in (first, next((q for q in m.pages if q.type == "slides"), first)):
                     if p is not first:
-                        page.goto(base + v["page"].format(m=m.slug, stem=p.stem))
+                        page.goto(base + v["study"].format(m=m.slug, stem=p.stem))
                     bar = page.locator("nav.module-nav")
                     tabs = bar.locator("a.module-nav-page")
                     got = [t.strip() for t in tabs.all_inner_texts()] if bar.count() == 1 else []
@@ -297,7 +332,6 @@ def main() -> int:
                                          for q in m.pages), f"{icons} icons")
                     if p is first and m.slug == visible[0].slug:
                         shot("module")
-                hrefs = re.findall(r'href="([^"]+)"', m.body)
                 if hrefs:
                     page.goto(base)
                     missing = [h for h in hrefs if not page.evaluate(
@@ -306,19 +340,21 @@ def main() -> int:
                     r.check(f"{m.slug}: thumbnail credit (index.md body) in the footer",
                             not missing, ", ".join(missing[:2]))
 
-            # 3. edit link on a text page
+            # 3. edit link on the module's first page (ported: the index page)
             m = src.module("licenses")
             info = next(p for p in m.pages if p.type == "info")
-            page.goto(base + v["page"].format(m="licenses", stem=info.stem))
-            want = f"/edit/main/content/modules/licenses/{info.path.name}"
-            r.check("text page has 'Edit this page' to its source",
+            url = (v["module"].format(m="licenses") if v["ported"]
+                   else v["page"].format(m="licenses", stem=info.stem))
+            page.goto(base + url)
+            want = v["edit"].format(m="licenses", stem=info.stem)
+            r.check("first module page has 'Edit this page' to its source",
                     page.locator(f"a[href$='{want}']").count() > 0, want)
 
             # 4. study view: every slide, anchors, present-from-here
             slides = next(p for p in m.pages if p.type == "slides")
             n_slides = len(build_study.split_slides(build_study.parse_frontmatter(
                 slides.path.read_text())[1]))
-            page.goto(base + v["page"].format(m="licenses", stem=slides.stem) + "#about-copyright")
+            page.goto(base + v["study"].format(m="licenses", stem=slides.stem) + "#about-copyright")
             r.check("study view shows every slide",
                     page.locator(".study-slide").count() == n_slides,
                     f"{page.locator('.study-slide').count()} of {n_slides}")
@@ -338,7 +374,7 @@ def main() -> int:
                 sp = next((p for p in mod.pages if p.type == "slides"), None)
                 if sp is None:
                     continue
-                page.goto(base + v["page"].format(m=mod.slug, stem=sp.stem))
+                page.goto(base + v["study"].format(m=mod.slug, stem=sp.stem))
                 page.evaluate("document.querySelectorAll('img').forEach(i => i.loading = 'eager')")
                 page.wait_for_function("[...document.images].every(i => i.complete)", timeout=20_000)
                 bad = page.evaluate("[...document.querySelectorAll('.study-slide img')]"
@@ -367,7 +403,7 @@ def main() -> int:
 
                 # Every deck slide with all its fragments shown: text readable
                 # on the slide (or on the box it sits in).
-                page.goto(base + v["page"].format(m=mod.slug, stem=sp.stem).replace(".html", ".deck.html"))
+                page.goto(base + v["deck"].format(m=mod.slug, stem=sp.stem))
                 deck_ready(page)
                 # fragments fade in; measure their final state
                 page.add_style_tag(content="*, *::before, *::after { transition: none !important; }")
@@ -398,7 +434,7 @@ def main() -> int:
                 sp.close()
 
             # 5. deck: theme, slide count, hash, notes
-            deck_url = base + v["page"].format(m="licenses", stem=slides.stem).replace(".html", ".deck.html")
+            deck_url = base + v["deck"].format(m="licenses", stem=slides.stem)
             page.goto(deck_url + "#/about-copyright")
             deck_ready(page)
             # JS: a CORS module fetch reports its status; CSS is no-cors

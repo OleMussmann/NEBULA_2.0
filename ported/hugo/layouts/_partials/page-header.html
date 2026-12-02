@@ -1,0 +1,10 @@
+{{/* Breadcrumb to the module, title, "Edit this page", table of contents. */}}
+<header class="page-header">
+  {{ if and .IsPage (eq .Section "modules") }}<div class="breadcrumb"><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></div>{{ end }}
+  <h1>{{ .Title }}</h1>
+  <div class="page-meta">
+    {{ if in (slice "exercise" "slides") .Type }}<span class="badge badge-{{ .Type }}">{{ .Type }}</span>{{ end }}
+    {{ with .File }}{{ if not $.Params.noedit }}<a class="edit-link" href="{{ site.Params.editBase }}content/{{ .Path }}">Edit this page</a>{{ end }}{{ end }}
+  </div>
+</header>
+{{ if and .IsPage (ne .Type "slides") }}{{ with .TableOfContents }}{{ if findRE "<li>" . }}<nav class="toc">{{ . }}</nav>{{ end }}{{ end }}{{ end }}

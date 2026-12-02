@@ -13,35 +13,48 @@ with a small frontmatter (`title`, `type`, `order`) and need no knowledge of
 the platform.
 
 NEBULA is custom code that has to be maintained. This repository tests
-whether an off-the-shelf static site generator can do the same job, by
-building **the same site three times** from the same, unmodified lesson
-content:
+whether an off-the-shelf static site generator can do the same job.
 
-| Variant | Live site |
-|---|---|
-| Quarto 1.10 | https://olemussmann.github.io/NEBULA_2.0/quarto/ |
-| Hugo 0.170 | https://olemussmann.github.io/NEBULA_2.0/hugo/ |
-| Astro Starlight 0.43 | https://olemussmann.github.io/NEBULA_2.0/starlight/ |
+Once a generator is chosen, the lessons will be **ported**: converted once
+into that generator's own format, using its own navigation, frontmatter
+and exercise boxes, and no longer readable by NEBULA. This document
+compares the generators from that angle. Authors will learn the syntax
+from an example repository that shows every feature they need.
 
-The content is a copy of three modules of research-software-support
-(software licenses, the research software landscape, generative AI) plus its
-About, Contribute, Workshops and Yellow Pages pages.
+Each generator builds the same site twice from the same three modules of
+research-software-support (software licenses, the research software
+landscape, generative AI) plus its About, Contribute, Workshops and Yellow
+Pages pages:
 
-**Status:** all three variants are built, deployed and checked. This
-document records what was observed. It does not contain a recommendation
-yet.
+| | Ported lessons | NEBULA-style |
+|---|---|---|
+| Content | converted by `tools/port.py` into the generator's format | NEBULA's files, unchanged, adapted per generator |
+| Layout | the generator's own: a module opens on its learning objectives, the generator's navigation lists its pages | as NEBULA: a module opens on its first page, a bar lists all its pages |
+| Quarto 1.10 | https://olemussmann.github.io/NEBULA_2.0/quarto-ported/ | https://olemussmann.github.io/NEBULA_2.0/quarto/ |
+| Hugo 0.170 | https://olemussmann.github.io/NEBULA_2.0/hugo-ported/ | https://olemussmann.github.io/NEBULA_2.0/hugo/ |
+| Astro Starlight 0.43 | https://olemussmann.github.io/NEBULA_2.0/starlight-ported/ | https://olemussmann.github.io/NEBULA_2.0/starlight/ |
+
+The NEBULA-style variants were built first. They show that the content
+runs on all three generators unchanged, and they are how a lesson
+repository can be served by NEBULA and its successor at the same time
+until it is ported. The ported variants show what is left to maintain
+after porting.
+
+**Status:** all six variants are built, deployed and checked. Everything
+below was observed, except where a passage says it is an estimate. Those
+estimates were made on 2026-12-02 from reading the code; they were not
+built. This document does not contain a recommendation yet.
 
 ## What every variant had to do
 
-Each variant meets the same requirements, and the same automated browser
-test (`tools/verify_site.py`, 67 checks per variant) confirms them on every
-build:
+The same automated browser test (`tools/verify_site.py`) checks these on
+every build: 67 checks per NEBULA-style variant, 58 per ported one (the
+page-bar checks do not apply).
 
 - **Hub:** modules grouped by category, each with thumbnail and abstract.
-- **Module pages, as in NEBULA:** a module opens on its first page (the
-  learning objectives); every page shows a bar with all pages of the module
-  in order, each with an icon for its type (info, reading, exercise,
-  slides).
+- **Module navigation:** all pages of a module in order. NEBULA-style: a
+  page bar with a type icon per page, as in NEBULA. Ported: the
+  generator's own navigation.
 - **Slides:** the deck runs with the eScience theme; `S` opens the speaker
   view with notes; `?annotations` shows notes under the slides.
 - **Study view:** every deck also appears as a normal web page, with each
@@ -50,59 +63,65 @@ build:
   contrast is measured).
 - **Links into slides:** a text page can link to a slide by its id.
 - **Search**, **"Edit this page"** links to the source on GitHub, and
-  photo credits for the module thumbnails in the page footer.
+  photo credits for the module thumbnails.
 - **Hosting:** static files on GitHub Pages, served from a sub-path.
 - **Authoring without tools:** a typo fix made in the GitHub web editor
   gets a preview of the whole site, linked from the pull request.
 
-All of these hold for all three variants.
+All of these hold for all six variants.
 
 Some parts are shared and not generator-specific, so they say nothing about
 the generators:
 
 | Shared part | Lines | What it does |
 |---|---|---|
-| `tools/build_study.py` | 275 | turns a slides file into a deck page and a study-view page; warns about inline colours in slides |
-| `tools/nebula_content.py` | 180 | reads the lesson repository's configuration and modules, rewrites links, builds the module page bar |
-| `shared/study.css`, `shared/module-nav.css`, `shared/icons/` | 162 + 4 icons | look of the study view and the page bar |
+| `tools/build_study.py` | 277 | turns a slides file into a deck page and a study-view page; warns about inline colours in slides |
+| `tools/port.py` | 337 | the migration tool (see [Migration](#migration)); used once per lesson repository |
+| `tools/nebula_content.py` | 180 | reads a NEBULA lesson repository; used by the migration tool and the NEBULA-style variants |
+| `shared/study.css` | 97 | look of the study view |
 | `.github/workflows/` | 96 | build, test and deploy; PR previews |
-| `tools/verify_site.py` | 499 | the browser test |
+| `tools/verify_site.py` | 537 | the browser test |
 
 ## The variants at a glance
 
 | | Quarto | Hugo | Astro Starlight |
 |---|---|---|---|
-| Generator-specific code (excluding the PoC's own info page) | ~340 lines: a Python pre-render script (277), config, CSS | ~480 lines: Go templates (267), config, CSS (140) | ~560 lines: TypeScript/JS (~460), config, CSS, a small copy script |
+| Generator-specific code, ported | 189 lines: config (66), hub page (42), pre-render script (73), CSS | 357 lines: Go templates (148), CSS (150), config (22), pre-build script (37) | 263 lines: config (46), pre-build script (62), JS/TS/Astro (100), CSS (40), `package.json` |
+| Ported + NEBULA's page bar (estimate, 2026-12-02) | ~250 | ~375 | ~300 |
+| For comparison: NEBULA-style | 342 | 483 | 572 |
 | Tools to install | Quarto (one install) + Python | Hugo (one binary) + Python; Node only for search | Node + npm (288 packages) + Python |
-| Clean build (laptop) | 7.5 s | ~2 s | ~5 s (3 s of it `npm ci`) |
+| Build (laptop, via `make`) | 8 s | 1 s | 5 s (half of it `npm ci`) |
 | Search | built in | added (Pagefind) | built in |
-| "Edit this page" | built in; position varies (see below) | own template (15 lines) | built in |
+| "Edit this page" | built in; position varies (see below) | own template (one line) | built in |
 | Light/dark mode switch | built in | own code (~30 lines JS) | built in |
-| Table of contents per page | built in | none yet | built in |
-| Frontmatter errors | produce a wrong page | produce a wrong page | fail the build with file and field |
-| How the content gets in | copied into the project by a script | mounted in place by Hugo | read in place by a custom content loader |
-| Upgrade risk | low: script writes ordinary Quarto input | medium: Hugo deprecates template functions often | medium: Starlight is pre-1.0 and has broken config between minor versions |
+| Table of contents per page | built in | built in, placed by own template | built in |
+| Module navigation | built in (sidebar from the folder) | own templates: page list, breadcrumb, previous/next | built in (sidebar from the folder) |
+| Frontmatter errors | Quarto's own fields are type-checked (`order: two` fails with file, line and field); a misspelled `category` is not | never reported | every field is checked against a schema; fails with file and field |
+| Upgrade risk | low | medium: Hugo removes options and template functions often | medium: Starlight is pre-1.0 and has broken config between minor versions |
 
-Build times are for this small site (22–24 pages) and say little about
-large sites; all three are fast enough.
+Line counts include comments and leave out the PoC's own info page and
+`package-lock.json`. Build times are for this small site (22–28 pages)
+and say little about large sites; all are fast enough, and the
+NEBULA-style variants take about as long.
 
 ## Findings that apply to any generator
 
-- **NEBULA's links need rewriting.** Lesson content links to other pages
-  with root-absolute, extension-less paths (`/modules/softwarelandscape/slides`,
-  `/main/yellowpages`). They break as soon as the site is served from a
-  sub-path or the generator's URLs differ from NEBULA's. Every variant
-  rewrites them. Links to modules that are not part of the site are sent
-  to the module's current NEBULA site.
-- **The content is CommonMark** (NEBULA uses Nuxt Content, reveal.js uses
-  marked). A generator with a different Markdown dialect misreads some of
-  it, for example a line indented by four or more spaces inside an HTML
-  table. Quarto needed to be switched to CommonMark for this reason.
-- **The module `index.md` is metadata, not a page.** Its frontmatter feeds
-  the hub card and the page bar; its body is the thumbnail's photo credit,
-  which (for a CC BY-SA photo) has to be shown somewhere. The variants show
-  all credits in the page footer. Each generator needed its own way to read
-  these files without making them pages.
+- **The module's index page becomes its landing page.** In NEBULA a
+  module's `index.md` is metadata (hub card) plus the thumbnail's photo
+  credit, and the module opens on its first page, the learning objectives.
+  Ported, the learning objectives move into the index page, which every
+  generator handles natively as the module's own page; the photo credit
+  goes below them. The NEBULA-style variants needed generator-specific
+  workarounds to read `index.md` without making it a page.
+- **Thumbnail credits move from the footer to the module page.** One click
+  from the thumbnail instead of on every page. Whether that is enough for
+  the CC BY-SA photo has not been checked.
+- **Decks are not pages.** Each generator needs a rule that keeps the deck
+  source from being rendered as an ordinary page, and something that runs
+  `build_study.py` before the build. Quarto: decks are `.md`, pages `.qmd`,
+  and only `.qmd` is rendered. Hugo: `type: slides` selects a layout that
+  shows the study view. Starlight: decks are named `_slides.md`, which
+  Astro skips.
 - **Slides shown outside the deck.** The study view puts slide HTML on an
   ordinary web page. The eScience theme sets text colours per slide
   background; a box that sets only an inline background colour
@@ -120,6 +139,11 @@ large sites; all three are fast enough.
     slides, and the browser test measures text contrast on every slide (in
     the deck with all fragments shown, and in the study view in light and
     dark mode). Not measured: text over background images.
+- **Study-view headings collide with slide ids.** A slide titled "About
+  copyright" has the id `about-copyright`, and so would its heading.
+  Every variant, ported or not, gives study-view headings their own ids:
+  Quarto in its pre-render script, Hugo in a heading render hook,
+  Starlight in a Markdown plugin.
 - **The study view loses some of the deck.** Background images and videos
   are not shown, all fragments are expanded, and a deck's `<style>` blocks
   end up on the page. Whether reveal.js's own scroll view (the rendered
@@ -138,227 +162,363 @@ large sites; all three are fast enough.
 - **GitHub Pages needs a `.nojekyll` file**, or its default Jekyll
   processing drops folders starting with `_` (Astro's `_astro/`).
 
+## Migration
+
+`tools/port.py` converts a NEBULA lesson repository into one generator's
+format. It is meant to run once per lesson repository, before that
+repository is switched over. In this PoC it runs on every build, from the
+unchanged `content/`, so the ported variants follow upstream changes and
+the tool is tested on each build.
+
+What it changes, for all three generators:
+
+- **Links.** NEBULA links are root-absolute and extension-less
+  (`/modules/softwarelandscape/slides`, `/main/yellowpages`). They become
+  relative links: Quarto and Hugo to the target's source file, which the
+  generator resolves (Quarto warns about a link to a missing file),
+  Starlight to the target's URL, which the build does not check. Links to
+  modules that are not in the repository go to the module's current NEBULA
+  site.
+- **Frontmatter.** Each generator's own fields:
+
+  | NEBULA | Quarto | Hugo | Starlight |
+  |---|---|---|---|
+  | `order` | `order` | `weight` (order + 1: Hugo ignores 0) | `sidebar.order` |
+  | `type: exercise` | callout box in the text | `type: exercise` (selects a layout) | aside in the text; `sidebar.badge` |
+  | `type: slides` | deck stays `.md` | `type: slides` (selects a layout) | deck renamed `_<name>.md` |
+  | `abstract` | `description` | `description` | `description` |
+  | `thumbnail` | `image` | `params.thumbnail` | `thumbnail` (an image the build checks and optimises) |
+  | `category` | `category` | `params.category` | `category` |
+  | `visibility: hidden` | `draft: true` | `draft: true` | `draft: true` |
+  | `config.json` `categoryOrder` | order of the hub listings and sidebar sections | `params.categoryOrder` | `CATEGORIES` in `src/site.mjs` |
+
+- **Learning objectives** are merged into the module's index page, with
+  the thumbnail credit below them.
+- **Slides** stay reveal.js Markdown; only their frontmatter changes.
+- **Media** folders are copied as they are.
+
+What it does not cover:
+
+- It has been run on one lesson repository only. Other repositories may
+  use content this one does not (for example, a module without an info
+  page, or a hidden module); untested.
+- The "Edit this page" links of the ported variants point to where the
+  file would be in a ported lesson repository. In this repository those
+  files are generated at build time, so on the live site the links lead
+  to a missing file.
+- Ported content can no longer be read by NEBULA, so each lesson repository
+  needs a cutover date, planned around its workshops. Until then the
+  NEBULA-style variant of the chosen generator can serve the unported
+  repository next to NEBULA.
+
 ## Quarto
 
-### How it works
+### How it works, ported
 
-A Python script (`quarto/prepare.py`) runs before each Quarto render. It
-copies the lesson content into the Quarto project and adjusts it on the
-way, without changing the source:
+The repository is a Quarto website project:
 
-- NEBULA's frontmatter is mapped to Quarto's: `abstract` → `description`,
-  `thumbnail` → `image`, the page `type` → a category badge under the
-  title. Values are re-written with proper types, because Quarto reserves
-  `order` and rejects it as a string.
-- Exercise pages are wrapped in a callout box titled "Exercise".
-- Each module page gets the page bar as raw HTML.
-- The hub is a generated page with one card grid (a Quarto "listing") per
-  category, in the configured category order, showing only visible
-  modules.
-- A slides file is replaced by its study view under the same name, so
-  NEBULA's `/modules/<m>/slides` maps one to one and "Edit this page" opens
-  the slides source.
+```
+_quarto.yml                   site, navbar, sidebar (one line per module)
+index.qmd                     hub: one card grid per category
+prerender.py                  decks and study views
+modules/<m>/index.qmd         title, description, image, category, order;
+                              learning objectives, thumbnail credit
+modules/<m>/<page>.qmd        title, order
+modules/<m>/slides.md         reveal.js deck (title, order)
+modules/<m>/media/
+main/<page>.qmd
+```
 
-Search and "Edit this page" are Quarto features. No templates, Lua filters
-or JavaScript were written.
+- **Hub:** one Quarto listing per category, each filtered to its category
+  (`include: {category: ...}`) and sorted by `order`. A new module appears
+  without changes; a new category means a new listing.
+- **Navigation:** the sidebar has one section per category with one entry
+  per module (`auto: modules/<m>`). Quarto makes the module's index page
+  the section's title and lists the module's pages under it in `order`.
+  Adding a module means adding one line here.
+- **Exercises** are callout boxes, written in the page.
+- **Decks:** `prerender.py` runs `build_study.py` on every deck and adjusts
+  the study view for Quarto (next section).
+- Search and "Edit this page" are Quarto features. No templates, Lua
+  filters or JavaScript were written.
 
 ### What was awkward
 
-- Quarto's default Markdown is Pandoc's, not CommonMark. The content needs
-  `from: commonmark_x`, but the generated hub needs Pandoc Markdown (its
-  `:::` listing placeholders are not CommonMark).
-- In the study view, Quarto wraps headings in `<section>` elements that
-  overlap the study view's own wrappers; Quarto's HTML post-processing then
-  closes the wrappers early and the slide boxes end up empty. Turning off
-  `section-divs` on study pages fixes it.
-- Automatic heading ids collide with the slide ids (`#about-copyright`
-  twice). Turning automatic ids off crashes Quarto's own filters and
-  `id-prefix` has no effect, so the script writes explicit heading ids.
-- In listings defined in a YAML file, `path` is resolved relative to the
-  YAML file but `image` relative to the page.
-- Files and folders starting with `_` are silently ignored, including
-  listing YAML files.
-- Generated pages must be listed in the project's `render` list.
+- **Markdown dialect.** Quarto's default is Pandoc Markdown, which reads
+  raw HTML differently from CommonMark: in the gen-ai "Let them fight"
+  exercise, indented lines inside an HTML block broke the exercise's
+  callout ("Div unclosed"). The project keeps `from: commonmark_x`,
+  CommonMark with Pandoc's extensions, which includes the `:::` syntax
+  for callouts. Converting the content to Pandoc Markdown is possible
+  (`pandoc -f commonmark_x -t markdown`) but rewrites the authors'
+  formatting and gains nothing here.
+- **Study views need three adjustments,** made by `prerender.py`:
+  - `section-divs: false`: Quarto wraps headings in `<section>` elements
+    that overlap the study view's own; its HTML post-processing then
+    closes the wrappers early and the slide boxes end up empty.
+  - explicit heading ids: turning automatic ids off crashes Quarto's
+    filters, and `id-prefix` has no effect.
+  - its own "Edit these slides" link: Quarto's "Edit this page" would
+    point at the generated study-view file. Quarto has no per-page edit
+    URL.
+- Files and folders starting with `_` are silently ignored.
+
+Only for the NEBULA-style variant (gone after porting): a 277-line script
+that copied the content into the project while mapping frontmatter,
+rewriting links and wrapping exercises; generated listing files, where
+`path` is resolved relative to the listing file but `image` relative to
+the page; generated navbar and footer entries.
 
 ### Upgrade risk
 
-The script writes ordinary Quarto input and relies on documented options
-(listings from YAML, `metadata-files`, `repo-actions`, `section-divs`,
-`from:`). Two workarounds depend on details that could change: the
-`path`/`image` resolution difference and how Quarto treats overlapping
-sections.
+Low. Everything used is a documented option (listings with `include`
+filters, `auto` sidebar entries, `from:`, `section-divs`, `repo-actions`).
+One workaround depends on a detail that could change: how Quarto treats
+overlapping sections.
 
 ### Open issues
 
 - **The edit link moves.** Quarto puts "Edit this page" under the table of
   contents. On a page without table-of-contents entries it moves to the
-  page footer, where it is easy to miss: pages without headings (such as
-  the learning objectives) and exercise pages (next point).
+  page footer, where it is easy to miss: the modules' index pages (no
+  headings) and exercise pages (next point).
 - **Exercise headings are missing from the table of contents**, because
-  Quarto leaves out headings inside callout boxes. An exercise whose only
-  heading is inside the box has an empty table of contents. A possible fix:
-  an own edit link under the page bar on every page, and the exercise
-  frame as a styled block instead of a callout.
-- The generated hub has no edit link; changing it means changing the
-  script or the lesson repository's `config.json`.
-- With several lesson repositories, the edit-link base is set for the
-  whole project; per-page links to a second repository are untested.
+  Quarto leaves out headings inside callout boxes. A possible fix for both:
+  an own edit link at the top of every page, and the exercise frame as a
+  styled block instead of a callout.
+- Study views appear in the sidebar as "<title> (study view)".
+- A misspelled `category` leaves a module off the hub without an error
+  (follows from the listing filter; not tested).
 - Quarto itself emits a few duplicate element ids (theme `<link>`s, figure
   ids in one study view); harmless so far.
 
+### With NEBULA's page bar (estimate, 2026-12-02)
+
+Quarto has no place to put HTML built from other pages' frontmatter into a
+page, short of a Lua filter or a pre-render step that reads the sibling
+files and writes the bar: about 60 more lines. The sidebar already lists
+the module's pages, so the bar would duplicate it.
+
 ## Hugo
 
-### How it works
+### How it works, ported
 
-Hugo reads the lesson content in place: `hugo.toml` mounts the content
-folder into Hugo's content, assets, static and data folders, with filters.
-There is no pre-processing script of its own.
+The repository is a Hugo project; content is in `content/`, and each
+module is a Hugo *branch bundle*:
 
-- NEBULA's `type` happens to be Hugo's layout selector, so `type: exercise`
-  and `type: slides` pick their own page layouts without any mapping.
-  `order`, `category`, `abstract`, `thumbnail` and `visibility` are read
-  directly in the templates.
-- The module `index.md` files are read by a Hugo *content adapter*
-  (`content/modules/_content.gotmpl`), which turns each into a module
-  section that is listed but not rendered as a page.
-- A link render hook resolves NEBULA's root-absolute links to the actual
-  pages, so they also work in new pages.
-- The page bar is a template partial; the icons are inlined from the
-  shared SVG files.
+```
+hugo.toml                       site, categoryOrder, link resolution
+layouts/                        page templates (Hugo ships no theme)
+prebuild.py                     decks and study views
+static/css/site.css             the look
+content/modules/<m>/_index.md   title, description, weight, params.category,
+                                params.thumbnail; learning objectives, credit
+content/modules/<m>/<page>.md   title, weight, type (exercise, slides)
+content/modules/<m>/media/
+content/main/<page>.md
+```
 
-Hugo ships no theme. The look is a hand-written base template and about
-140 lines of CSS, including a light/dark/auto switch. Search is added with
-Pagefind, which indexes the built site. "Edit this page" is a short
-template using the page's source path. A community theme would reduce the
-CSS but adds a dependency whose templates would have to be overridden for
-NEBULA's page types.
+- **Hub:** a template groups the modules by `params.category` in the
+  order of `params.categoryOrder`. The thumbnail is a resource of the
+  module's bundle.
+- **Navigation:** the module page lists the module's pages; every page
+  shows a link back to the module, a table of contents and links to the
+  previous and next page. All built-in Hugo functions, but each placed by
+  an own template.
+- **Links** are relative paths to `.md` files, resolved by Hugo's built-in
+  link render hook.
+- **Exercises and slides:** `type: exercise` and `type: slides` select
+  their own layouts. The slides layout reads the study view that
+  `prebuild.py` generates.
+- The look, the light/dark switch and "Edit this page" are own templates
+  and CSS; search is Pagefind, run after the build.
 
 ### What was awkward
 
-- **Leaf bundles.** For Hugo, a folder that contains `index.md` is a single
-  page whose other Markdown files are not rendered. Every NEBULA module has
-  an `index.md`, and mounts cannot rename it. The content adapter (Hugo
-  ≥ 0.126) works around this.
-- **Mount filters:** the first matching pattern wins, so exclusions must
-  come before inclusions; the other order silently includes everything.
-  The documentation does not say so.
-- **API churn:** four options or functions used here were removed or
-  deprecated in recent releases (`includeFiles`/`excludeFiles`,
-  `site.Data`, `languageCode`, `.Language.LanguageCode`); most examples
-  online use the old forms.
-- `uglyURLs` is needed so `info.md` becomes `info.html` next to the
-  module's `media/` folder and the content's relative image paths work.
-- Automatic heading ids collide with slide ids in the study view; a
-  heading render hook adds a suffix on slides pages.
-- A section that is not rendered also drops out of its parent's page lists
-  unless `list: always` is set explicitly, although the documentation gives
-  that as the default.
+- **API churn, again:** the option that turns on Hugo's built-in link
+  resolution (`enableDefault`) was removed in Hugo 0.148; the build fails
+  and names the replacement (`useEmbedded`). Most examples online use the
+  old form. Earlier, four other options or functions used by the
+  NEBULA-style variant had been removed or deprecated.
+- `uglyURLs` is needed so `copyright.md` becomes `copyright.html` next to
+  the module's `media/` folder and relative image paths in raw HTML (study
+  views, decks) work.
 - Inside nested template blocks, `.` and `$` refer to different pages;
   loops need named variables.
 
+Only for the NEBULA-style variant (gone after porting): mounting the
+content from outside the project, where the first matching file filter
+wins (exclusions must come first; undocumented); a *content adapter*,
+because a folder with `index.md` is a leaf bundle whose other pages Hugo
+does not render, and mounts cannot rename it; `list: always` on unrendered
+module pages, although the documentation gives it as the default; a link
+render hook for NEBULA's links.
+
 ### Upgrade risk
 
-The templates use only public functions, but Hugo changes those often. The
-content adapter and the mount syntax used are recent (0.126, 0.153). Pin
-the Hugo version and expect small template changes on upgrades.
+Medium. The templates use only public functions, but Hugo removes options
+and functions often, and the build fails until they are updated. Pin the
+Hugo version and expect small template changes on upgrades.
 
 ### Open issues
 
-- No table of contents on pages (the other two variants have one); Hugo
-  provides one (`.TableOfContents`) that the layouts do not use yet.
-- No previous/next navigation within a module.
+- No frontmatter checks: `weight: three` builds without a message.
 - The top navigation wraps to two lines at 1280 px width.
-- With several lesson repositories, edit links would need to know each
-  page's repository; untested.
+- Module navigation is plainer than in the other two (no sidebar); a
+  sidebar would be another template.
+
+### With NEBULA's page bar (estimate, 2026-12-02)
+
+The NEBULA-style variant's page-bar partial (18 lines) and the shared
+`module-nav.css` (65 lines) work for ported content unchanged; the
+breadcrumb and previous/next links could then go. About 20 more lines of
+own code.
 
 ## Astro Starlight
 
-### How it works
+### How it works, ported
 
-Starlight is a documentation theme for Astro. A custom content loader
-(`starlight/src/nebula-loader.ts`) reads the lesson content in place and
-hands each page to Starlight:
+The repository is an Astro project with Starlight; the lessons are in
+`src/content/docs/`, where Starlight expects them:
 
-- **Frontmatter validation.** The content schema extends Starlight's with
-  NEBULA's fields, and module `index.md` files get a stricter schema of
-  their own. A typo fails the build and names the file and field:
+```
+astro.config.mjs                     site, sidebar, Markdown plugin
+src/site.mjs                         serving path, category order
+src/content.config.ts                frontmatter schema
+src/pages/index.astro                hub
+prebuild.py                          decks and study views
+src/content/docs/modules/<m>/index.md       title, description, category,
+                                            order, thumbnail, sidebar;
+                                            learning objectives, credit
+src/content/docs/modules/<m>/<page>.md      title, sidebar (order, badge)
+src/content/docs/modules/<m>/_slides.md     reveal.js deck (title, order)
+src/content/docs/modules/<m>/media/
+src/content/docs/main/<page>.md
+```
+
+- **Frontmatter validation.** Starlight's schema, extended by three
+  module fields. A typo fails the build and names the file and field:
   ```
-  docs → modules/softwarelandscape/exercise2 data does not match collection schema.
-    type: Invalid option: expected one of "info"|"reading"|"exercise"|"slides"
+  docs → modules/licenses/copyright data does not match collection schema.
+    sidebar.order: Expected type "number", received "string"
   ```
-  ```
-  …/modules/softwarelandscape/index.md: invalid module frontmatter
-  ✖ Invalid input: expected number, received string
-    → at order
-  ```
-  Quarto and Hugo silently produce a wrong page in these cases.
-- Exercise pages are wrapped in an "Exercise" aside; each page gets the
-  page bar (the same markup as the shared Python code, re-implemented in
-  TypeScript); slides pages show their study view; NEBULA's links are
-  rewritten.
-- The sidebar has one group per category and one collapsible group per
-  module, with pages in order and their type as a badge. It is built in
-  `astro.config.mjs` from the content.
-- Search (Pagefind), "Edit this page", light/dark mode and the table of
-  contents are Starlight features. Markdown images are optimised to WebP.
+  The thumbnail is checked too: a misspelled file name fails the build,
+  but the message names the hub page, not the module file.
+- **Navigation:** the sidebar has one group per category and one
+  collapsible group per module, its pages generated from the folder in
+  `sidebar.order`, with their type as a badge. `astro.config.mjs` reads
+  each module's title and category from its `index.md`, so a new module
+  needs no configuration change.
+- **Hub:** a 28-line page that lists the modules from the content
+  collection, with optimised thumbnails.
+- **Exercises** are Starlight asides (`:::tip[Exercise]`), written in the
+  page.
+- **Decks:** `prebuild.py` runs `build_study.py` on every `_<name>.md` and
+  writes the study view as the page `<name>.md`, whose "Edit this page"
+  opens the deck source (`editUrl`). The deck and the module's media go to
+  `public/`.
+- Search (Pagefind), "Edit this page", light/dark mode, the table of
+  contents and previous/next links are Starlight features. Markdown images
+  are optimised to WebP.
 
 ### What was awkward
 
-- **Starlight assumes pages live in `src/content/docs/`.** Content from a
-  custom loader bypasses several features:
-  - automatic sidebars match pages by file path, so they find none; the
-    sidebar is built in the config instead;
-  - callout syntax and heading anchor links only work after
-    `markdown.processedDirs` is pointed at the content folder;
-  - Markdown images stay unresolved unless the loader passes
-    `assetImports`, as Astro's own loader does. This is not documented for
-    custom loaders and was found by reading Astro's source.
-- **The sidebar is read once at startup**, so in the development server a
-  new page appears in the sidebar only after a restart (builds are not
-  affected).
-- **Version churn:** Starlight 0.39 removed a sidebar option used by the
-  original plan. Starlight is pre-1.0; minor versions can break config.
-- Automatic heading ids collide with slide ids in the study view; the
-  loader adds a suffix to heading ids, their anchor links and the table of
-  contents entries.
-- `build.format: 'file'` keeps `info.html` next to `media/`, and links are
-  written with `.html` so they work on any static host.
-- Inside the build, `import.meta.url` points into Astro's bundle, not the
-  source file; paths are resolved from the working directory instead.
-- The page bar duplicates the sidebar, which already lists each module's
-  pages. It is kept for parity with NEBULA and the other variants; a
-  Starlight-only site would drop one of the two.
+- **Version churn, again:** Starlight 0.39 removed autogenerated sidebar
+  groups with a label; the build fails with the replacement form.
+  Astro 7 replaced its Markdown processor (now Sätteri); `rehypePlugins`
+  need an extra package (`@astrojs/markdown-remark`), so the study-view
+  heading-id plugin (26 lines) is written for Sätteri's own plugin API.
+- `build.format: 'file'` keeps `copyright.html` next to `media/`, so
+  relative image paths in raw HTML (study views) work; a module's index
+  page is then `modules/<m>.html`, one level up from its pages.
+- Raw HTML images (study views, decks) are not optimised and need the
+  media folder copied to `public/`; Markdown images are optimised.
+
+Only for the NEBULA-style variant (gone after porting): a custom content
+loader (216 lines), because content outside `src/content/docs/` bypasses
+several Starlight features. Automatic sidebars found no pages, callouts
+and heading anchors needed `markdown.processedDirs`, Markdown images
+needed `assetImports` (undocumented for custom loaders, found by reading
+Astro's source), and new pages appeared in the development server only
+after a restart.
 
 ### Upgrade risk
 
-The loader uses Astro's public content-loader API, but relies on
-`assetImports`, which is undocumented for custom loaders. Starlight is 0.x
-and has broken config between minor versions; the sidebar and
-`processedDirs` settings are the exposed parts. Versions are pinned
-exactly; updates would come as pull requests (Renovate or Dependabot) and
-be checked through their previews.
+Medium. Everything used is documented, and the custom loader with its
+undocumented dependency is gone. Starlight is 0.x and has broken config
+between minor versions; Astro 7 changed the Markdown pipeline. Versions
+are pinned exactly; updates would come as pull requests (Renovate or
+Dependabot) and be checked through their previews.
 
 ### Open issues
 
-- New pages need a development-server restart to appear in the sidebar.
-- Several lesson repositories: the loader takes a list of sources, each
-  with its own edit-link base, but only one source is wired up (untested
-  with two).
-- Harmless build warnings (no `i18n` collection, no `404` entry).
+- A misspelled `category` leaves a module off the hub and the sidebar
+  without an error (not tested); `category` could be limited to the known
+  categories in the schema.
+- A new module appears in the sidebar of a running development server
+  only after a restart, because the configuration reads the module list
+  at startup (not tested).
+- Harmless build warning (no `i18n` collection).
+
+### With NEBULA's page bar (estimate, 2026-12-02)
+
+A replacement for Starlight's page-title component that lists the
+module's pages from the content collection: about 35 more lines. The
+sidebar already lists the same pages; a Starlight site would keep only one
+of the two.
 
 ## How an author adds an exercise
 
-The same in all three variants:
+In all three: on GitHub, open the module's folder, choose "Add file →
+Create new file", write the page, then "Commit changes" → "Create a new
+branch and start a pull request". The pull request gets a preview link.
+What the file looks like differs:
 
-1. On GitHub, open `content/modules/<module>/` and choose "Add file →
-   Create new file".
-2. Name it, for example `ex_my_exercise.md`, and copy the frontmatter of
-   another exercise (`title`, `type: exercise`, `order`).
-3. Write the exercise, then "Commit changes" → "Create a new branch and
-   start a pull request".
-4. The pull request gets a preview link; the new exercise appears in the
-   module's page bar at its `order`.
+**Quarto**, `modules/<module>/my_exercise.qmd`:
 
-No generator-specific step. The one difference: in Starlight, a mistake in
-the frontmatter fails the preview build with a readable message; in Quarto
-and Hugo it produces a page in the wrong place or with the wrong type.
+```markdown
+---
+title: My exercise
+order: 8
+---
+
+::: {.callout-tip icon=false title="Exercise"}
+## Exercise 3: ...
+:::
+```
+
+**Hugo**, `content/modules/<module>/my_exercise.md`:
+
+```markdown
+---
+title: My exercise
+weight: 9
+type: exercise
+---
+
+## Exercise 3: ...
+```
+
+**Starlight**, `src/content/docs/modules/<module>/my_exercise.md`:
+
+```markdown
+---
+title: My exercise
+sidebar:
+  order: 8
+  badge: exercise
+---
+
+:::tip[Exercise]
+## Exercise 3: ...
+:::
+```
+
+A wrong value type fails the preview build with a readable message in
+Starlight (any field) and Quarto (its own fields, such as `order`); Hugo
+builds without a message.
+
+Adding a module: a folder with an index page in all three. Quarto also
+needs one sidebar line in `_quarto.yml`; Hugo and Starlight pick it up
+from the folder. A new category: a new hub listing and sidebar section in
+Quarto, one entry in `categoryOrder` (Hugo) or `CATEGORIES` (Starlight).

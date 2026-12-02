@@ -5,7 +5,8 @@ Input: a slides file from the content repo (frontmatter with `type: slides`,
 slides separated by `===`, vertical slides by `==`, notes after `Note:`).
 That is the same dialect NEBULA's components/Slides.vue feeds to reveal.js.
 
-Outputs, both written next to each other in the output directory:
+Outputs, both written next to each other in the output directory (a
+leading underscore is dropped from the name: _slides.md -> slides.*):
 
   <stem>.deck.html  stand-alone reveal.js page (vanilla reveal.js + escience_theme)
   <stem>.study.md   generator-agnostic Markdown: every slide as a section,
@@ -252,8 +253,9 @@ def build(src: Path, outdir: Path) -> tuple[Path, Path]:
     for warning in lint(src, slides):
         print(f"warning: {warning}", file=sys.stderr)
     outdir.mkdir(parents=True, exist_ok=True)
-    deck_path = outdir / f"{src.stem}.deck.html"
-    study_path = outdir / f"{src.stem}.study.md"
+    name = src.stem.lstrip("_")   # _slides.md (a deck that is not a page itself) -> slides.*
+    deck_path = outdir / f"{name}.deck.html"
+    study_path = outdir / f"{name}.study.md"
     deck_path.write_text(deck_html(meta.get("title", src.stem), rebuild_deck_md(slides)), encoding="utf-8")
     study_path.write_text(study_md(meta, slides, deck_path.name), encoding="utf-8")
     return deck_path, study_path

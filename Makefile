@@ -5,7 +5,10 @@
 #   make quarto    build the Quarto variant into quarto/_site
 #   make hugo      build the Hugo variant into hugo/public (+ Pagefind index)
 #   make starlight build the Starlight variant into starlight/dist
-#   make site      build all three, assemble _site$(SITE_PATH)/<variant>/ as
+#   make <variant>-ported  the same lessons, ported to the generator's own
+#                  format by tools/port.py (the migration tool), built from
+#                  ported/<variant>/
+#   make site      build all six, assemble _site$(SITE_PATH)/<variant>/ as
 #                  GitHub Pages will serve it (+ landing page)
 #   make serve     make site, then serve it on http://localhost:$(PORT)$(SITE_PATH)/
 #   make verify-<variant>   browser checks (run in `nix develop .#verify`)
@@ -29,7 +32,9 @@ export SITE_ORIGIN SITE_PATH
 # views carry `type: study`, so they never match.
 SLIDES := $(shell grep -l -E '^type:[[:space:]]*slides[[:space:]]*$$' content/modules/*/*.md 2>/dev/null)
 
-.PHONY: study content clean site serve quarto hugo starlight verify-quarto verify-hugo verify-starlight
+.PHONY: study content clean site serve quarto hugo starlight verify-quarto verify-hugo verify-starlight \
+        quarto-ported hugo-ported starlight-ported \
+        verify-quarto-ported verify-hugo-ported verify-starlight-ported
 
 study:
 	$(PYTHON) tools/build_study.py $(SLIDES)
@@ -47,11 +52,33 @@ hugo: study
 starlight:
 	cd starlight && npm ci --no-audit --no-fund && npm run build
 
-site: quarto hugo starlight
+# Ported variants: the content is generated from content/ on every build,
+# as the migration would produce it once.
+quarto-ported:
+	rm -rf ported/quarto/modules ported/quarto/main
+	$(PYTHON) tools/port.py quarto ported/quarto
+	cd ported/quarto && quarto render
+
+hugo-ported:
+	rm -rf ported/hugo/content/modules ported/hugo/content/main ported/hugo/static/modules
+	$(PYTHON) tools/port.py hugo ported/hugo/content
+	$(PYTHON) ported/hugo/prebuild.py
+	cd ported/hugo && hugo --gc --cleanDestinationDir --baseURL "$(SITE_ORIGIN)$(SITE_PATH)/hugo-ported/"
+	$(PAGEFIND) --site ported/hugo/public
+
+starlight-ported:
+	rm -rf ported/starlight/src/content/docs/modules ported/starlight/src/content/docs/main
+	$(PYTHON) tools/port.py starlight ported/starlight/src/content/docs
+	cd ported/starlight && npm ci --no-audit --no-fund && npm run build
+
+site: quarto hugo starlight quarto-ported hugo-ported starlight-ported
 	rm -rf _site && mkdir -p _site$(SITE_PATH)
 	cp -r quarto/_site _site$(SITE_PATH)/quarto
 	cp -r hugo/public _site$(SITE_PATH)/hugo
 	cp -r starlight/dist _site$(SITE_PATH)/starlight
+	cp -r ported/quarto/_site _site$(SITE_PATH)/quarto-ported
+	cp -r ported/hugo/public _site$(SITE_PATH)/hugo-ported
+	cp -r ported/starlight/dist _site$(SITE_PATH)/starlight-ported
 	cp shared/index.html _site$(SITE_PATH)/index.html
 	touch _site$(SITE_PATH)/.nojekyll   # Pages would drop _astro/ etc. otherwise
 
@@ -72,10 +99,27 @@ verify-hugo:
 verify-starlight:
 	$(PYTHON) tools/verify_site.py starlight --site starlight/dist $(VERIFY_THEME)
 
+verify-quarto-ported:
+	$(PYTHON) tools/verify_site.py quarto-ported --site ported/quarto/_site $(VERIFY_THEME)
+
+verify-hugo-ported:
+	$(PYTHON) tools/verify_site.py hugo-ported --site ported/hugo/public $(VERIFY_THEME)
+
+verify-starlight-ported:
+	$(PYTHON) tools/verify_site.py starlight-ported --site ported/starlight/dist $(VERIFY_THEME)
+
 clean:
 	find content -name '*.deck.html' -delete -o -name '*.study.md' -delete
 	rm -rf quarto/_site quarto/.quarto quarto/main quarto/modules quarto/hub \
 	       quarto/_shared quarto/index.qmd quarto/_generated.yml \
 	       hugo/public hugo/resources/_gen hugo/.hugo_build.lock \
 	       starlight/dist starlight/.astro starlight/public/modules \
-	       starlight/src/styles/study.css starlight/src/styles/module-nav.css _site
+	       starlight/src/styles/study.css starlight/src/styles/module-nav.css _site \
+	       ported/quarto/_site ported/quarto/.quarto ported/quarto/modules ported/quarto/main \
+	       ported/quarto/_shared \
+	       ported/hugo/content/modules ported/hugo/content/main ported/hugo/static/modules \
+	       ported/hugo/static/css/study.css ported/hugo/public ported/hugo/resources/_gen \
+	       ported/hugo/.hugo_build.lock \
+	       ported/starlight/src/content/docs/modules ported/starlight/src/content/docs/main \
+	       ported/starlight/public/modules ported/starlight/src/styles/study.css \
+	       ported/starlight/dist ported/starlight/.astro

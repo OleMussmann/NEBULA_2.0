@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{/*
+  A deck's page is its study view: tools/build_study.py writes it to
+  static/<section>/<name>.study.md before the build (prebuild.py).
+*/}}
+{{ partial "page-header.html" . }}
+{{ $path := printf "static/%s/%s.study.md" .File.Dir .File.ContentBaseName }}
+{{ if fileExists $path }}
+  {{ $md := replaceRE `(?s)\A---\s*\n.*?\n---\s*\n` "" (os.ReadFile $path) }}
+  {{ $.RenderString (dict "display" "block") $md }}
+{{ else }}
+  {{ errorf "study view %s missing: run build_study.py before hugo" $path }}
+{{ end }}
+{{ partial "prev-next.html" . }}
+{{ end }}

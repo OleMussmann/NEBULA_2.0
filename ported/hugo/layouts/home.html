@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{/* Hub: modules grouped by category (params.categoryOrder), by weight. */}}
+<h1>{{ site.Title }}</h1>
+{{ with site.GetPage "/modules" }}
+  {{ $modules := .Sections }}
+  {{ range site.Params.categoryOrder }}
+    {{ with where $modules "Params.category" . }}
+      <h2>{{ (index . 0).Params.category }}</h2>
+      <div class="cards">
+        {{ range . }}
+          <a class="card" href="{{ .RelPermalink }}">
+            {{ with .Resources.Get .Params.thumbnail }}<img src="{{ .RelPermalink }}" alt="" loading="lazy">{{ end }}
+            <span class="card-title">{{ .Title }}</span>
+            <span class="card-text">{{ .Description }}</span>
+          </a>
+        {{ end }}
+      </div>
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ end }}

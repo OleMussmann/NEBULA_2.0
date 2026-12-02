@@ -1,0 +1,6 @@
+{{ if eq .Section "modules" }}
+<nav class="prev-next">
+  <span>{{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}</span>
+  <span>{{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}</span>
+</nav>
+{{ end }}

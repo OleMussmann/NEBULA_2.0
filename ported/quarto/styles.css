@@ -1,0 +1,6 @@
+/* Hub cards: equal thumbnail height. */
+.quarto-grid-item .card-img-top img,
+.quarto-grid-item img.card-img-top {
+  height: 160px;
+  object-fit: cover;
+}

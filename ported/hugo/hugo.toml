@@ -1,0 +1,22 @@
+# Default for a plain `hugo` run; `make hugo-ported` passes --baseURL.
+baseURL = "https://olemussmann.github.io/NEBULA_2.0/hugo-ported/"
+title = "Research Software Support"
+locale = "en"
+# copyright.md -> copyright.html next to the module's media/ folder, so
+# relative image paths in pages and slides (media/x.png) work.
+uglyURLs = true
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+
+[markup.goldmark.renderer]
+unsafe = true            # content and slides contain raw HTML
+
+# Links to other pages are written as relative paths to their .md files;
+# Hugo's own link render hook turns them into the pages' URLs.
+[markup.goldmark.renderHooks.link]
+useEmbedded = "fallback"
+
+[params]
+# Hub: categories in this order; a module's category is in its _index.md.
+categoryOrder = ["Getting Started", "Developing Software", "Sharing Software"]
+editBase = "https://github.com/OleMussmann/NEBULA_2.0/edit/main/ported/hugo/"
+poc = "https://github.com/OleMussmann/NEBULA_2.0"
