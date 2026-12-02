@@ -286,7 +286,8 @@ overlapping sections.
   Quarto leaves out headings inside callout boxes. A possible fix for both:
   an own edit link at the top of every page, and the exercise frame as a
   styled block instead of a callout.
-- Study views appear in the sidebar as "<title> (study view)".
+- Study views appear in the sidebar as "Software Licensing (study view)":
+  the deck's title plus "(study view)".
 - A misspelled `category` leaves a module off the hub without an error
   (follows from the listing filter; not tested).
 - Quarto itself emits a few duplicate element ids (theme `<link>`s, figure
